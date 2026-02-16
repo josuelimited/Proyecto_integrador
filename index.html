@@ -20,6 +20,30 @@
                 <h2 class="card__title">Nuevo Mensaje</h2>
                 
                 <form id="messageForm" class="form" novalidate>
+
+
+
+                     <div class="form__id">
+                        <label for="userid" class="form__label">
+                           id de usuario
+                        </label>
+                        <input 
+                            type="text" 
+                            id="userid" 
+                            class="form__input" 
+                            placeholder="Ingrese su id"
+                            aria-required="true"
+                        >
+                        <span class="form__error" id="userNameError"></span>
+                    </div>
+                    
+                     <button type="submit" class="btn central" id="submitBtn">
+                        <span class="btn__text">Consultar</span>
+                        <span class="btn__icon">➤</span>
+                    </button>
+        </section>
+        <section class="form-section">
+            <div class="card">
                     <div class="form__group">
                         <label for="userName" class="form__label">
                             Nombre de usuario
@@ -31,12 +55,25 @@
                             placeholder="Ingresa tu nombre"
                             aria-required="true"
                         >
-                        <span class="form__error" id="userNameError"></span>
                     </div>
 
+                    <div class="form__id">
+                        <label for="userid" class="form__label">
+                           Correo electronico
+                        </label>
+                        <input 
+                            type="text" 
+                            id="useremail" 
+                            class="form__input" 
+                            placeholder="Ingrese el correo electronico"
+                            aria-required="true"
+                        >
+                        <span class="form__error" id="userNameError"></span>
+                    </div>
+                
                     <div class="form__group">
                         <label for="userMessage" class="form__label">
-                            Tu mensaje
+                            La tarea es:
                         </label>
                         <textarea 
                             id="userMessage" 
@@ -45,7 +82,20 @@
                             rows="4"
                             aria-required="true"
                         ></textarea>
-                        <span class="form__error" id="userMessageError"></span>
+                        
+                    </div>
+
+                    <div class="form_estado">
+                    <label for="userestado" class="form__label">
+                            Prioridad de la tarea
+                        </label>
+
+                     <select name="opcion" id="opcion">
+                      <option value="1">baja</option>
+                      <option value="2">media</option>
+                      <option value="3">alta</option>
+                     </select>
+                    
                     </div>
 
                     <button type="submit" class="btn btn--primary" id="submitBtn">

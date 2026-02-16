@@ -21,27 +21,70 @@
  */
 
 // Formulario
-const messageForm = document.getElementById('messageForm');
 
+
+// conexion a la base de datos 
+// URL de tu endpoint local
+const url = 'http://localhost:3000/usuarios';
+
+async function obtenerUsuarios() {
+    try {
+        const respuesta = await fetch(url); 
+        const datos = await respuesta.json();
+        return datos; 
+    } catch (error) {
+        console.error("Error al obtener los datos:", error.message);
+        return []; 
+    }
+}
+
+obtenerUsuarios();
+
+
+const id_usuario = document.getElementById('userid');
+const botonConsultar = document.getElementById('btnConsultar'); 
+
+
+botonConsultar.addEventListener('submit', () => {
+    const idCapturado = inputId.value;
+   
+});
+
+
+
+
+const messageForm = document.getElementById('messageForm');
 // Campos de entrada
 const userNameInput = document.getElementById('userName');
 const userMessageInput = document.getElementById('userMessage');
-
 // Botón de envío
 const submitBtn = document.getElementById('submitBtn');
-
 // Elementos para mostrar errores
 const userNameError = document.getElementById('userNameError');
 const userMessageError = document.getElementById('userMessageError');
-
 // Contenedor donde se mostrarán los mensajes
 const messagesContainer = document.getElementById('messagesContainer');
-
 // Estado vacío (mensaje que se muestra cuando no hay mensajes)
 const emptyState = document.getElementById('emptyState');
-
 // Contador de mensajes
 const messageCount = document.getElementById('messageCount');
+
+
+function validarUsuario(id_usuario) {
+
+    const valorABuscar = id_usuario.value;
+    const listaUsuarios = obtenerUsuarios();
+    
+    const usuarioEncontrado = listaUsuarios.find(valorABuscar);
+
+    if (usuarioEncontrado) {
+        const { name, email } = usuarioEncontrado; 
+    
+    } else {
+        
+    }
+}
+
 
 // Variable para llevar el conteo de mensajes
 let totalMessages = 0;
@@ -57,7 +100,7 @@ let totalMessages = 0;
  * @returns {boolean} - true si es válido, false si no lo es
  */
 function isValidInput(value) {
-    // TODO: Implementar validación
+   // TODO: Implementar validación
     // Pista: usa trim() para eliminar espacios al inicio y final
     // Retorna true si después de trim() el string tiene longitud > 0
 }
